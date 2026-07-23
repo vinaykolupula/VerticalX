@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VerticalX Studio — AI Video Reframing Engine</title>
+
+    <!-- Google Fonts: Outfit, Plus Jakarta Sans, Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+
+    <!-- Modern Studio Theme Stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- Subtle Architectural Grid Mesh Overlay -->
+    <div class="tech-grid-overlay"></div>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+
+        <!-- =========================================================================
+             1. Global Header Navigation Bar
+             ========================================================================= -->
+        <header class="glass-header">
+            <div class="brand-group">
+                <a href="#" class="brand-logo" onclick="goHome(); return false;">
+                    <span class="logo-mark-vx">VX</span>
+                    <span class="logo-text">VERTICAL<span class="accent-red">X</span> <span
+                            class="studio-subtext">STUDIO</span></span>
+                </a>
+                <span class="open-source-tag">LOCAL AI ENGINE v1.0</span>
+            </div>
+
+            <div class="header-actions">
+                <a href="https://verticalx.vinaykolupula.workers.dev/" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-secondary btn-icon-only" title="Official Website" aria-label="Official Website">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                    </svg>
+                </a>
+                <a href="https://github.com/vinaykolupula/VerticalX" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-github btn-header-link">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path
+                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    <span>GitHub</span>
+                </a>
+                <button class="btn btn-secondary" onclick="goHome()" id="navHomeBtn" style="display:none;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>UPLOAD VIDEO</span>
+                </button>
+                <button class="btn btn-primary" onclick="processVideo()" id="navProcessBtn" style="display:none;">
+                    <span>REFRAME VIDEO</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                        <polygon points="6,4 18,12 6,20"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================================================
+             2. Home Screen - Video Upload & Series Metadata Form
+             ========================================================================= -->
+        <main id="homeScreen" class="screen active">
+            <div class="home-split-container">
+                <!-- Left Column: Upload Source Video & Series Metadata Form -->
+                <div class="upload-container tech-card-dark">
+                    <div class="form-header">
+                        <span class="section-tag">// 01. NEW REFRAMING PROJECT</span>
+                        <h2>UPLOAD SOURCE VIDEO</h2>
+                        <p class="subtitle">Select a 16:9 widescreen MP4 or MOV file to begin automated vertical crop
+                            tracking.</p>
+                    </div>
+
+                    <!-- Drag & Drop File Upload Target Area -->
+                    <div class="upload-box" id="uploadBox">
+                        <input type="file" id="videoUpload" accept="video/mp4,video/mov" hidden>
+                        <div class="upload-icon-badge">📤</div>
+                        <h3>Drag & Drop Video File Here</h3>
+                        <p class="upload-hint">Supports MP4, MOV landscape videos up to 4K resolution</p>
+                        <button class="btn btn-outline" onclick="document.getElementById('videoUpload').click()">BROWSE
+                            LOCAL FILES</button>
+                        <div id="uploadStatus" class="upload-status-pill">No file selected</div>
+                    </div>
+
+                    <!-- Project Name Input Field -->
+                    <div class="project-name-group">
+                        <label for="projectNameInput" class="input-label">
+                            <span class="section-tag-sm">// PROJECT IDENTIFIER</span>
+                            <span>PROJECT NAME</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            <input type="text" id="projectNameInput" placeholder="e.g. podcast-ep1, gaming-shorts" value="verticalx-shorts">
+                        </div>
+                        <p class="input-hint">Associated output folder and export prefixes (e.g. <code>verticalx-shorts_cut-1.mp4</code>)</p>
+                    </div>
+
+                    <button class="btn btn-primary full-width-btn" onclick="continueToEditor()">
+                        <span>CONTINUE TO TIMELINE EDITOR</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Right Column: Hero Content & Feature Highlights (Open Background Aesthetic matching website showcase) -->
+                <div class="home-hero-content">
+                    <span class="section-tag">// LOCAL AI REFRAMING ENGINE</span>
+
+                    <h1 class="hero-display-title">
+                        FROM WIDESCREEN <br>TO <span class="highlight-red">VERTICAL SHORTS</span>
+                    </h1>
+
+                    <p class="hero-lead">
+                        VerticalX automatically converts 16:9 landscape videos into high-converting 9:16 portrait clips
+                        for TikTok, Instagram Reels, and YouTube Shorts.
+                    </p>
+
+                    <!-- Feature Checklist List -->
+                    <ul class="portal-checklist">
+                        <li>
+                            <span class="check-mark">[✓]</span>
+                            <div>
+                                <strong>Smart Face & Motion Tracking:</strong>
+                                <span>Dynamic speaker centering with EMA smoothing for fluid panning.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-mark">[✓]</span>
+                            <div>
+                                <strong>6 Cinematic Layout Modes:</strong>
+                                <span>Smart Focus, Split Screen, Blurred BG, Center Crop, Fit & Zoom.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-mark">[✓]</span>
+                            <div>
+                                <strong>Auto-Subtitles via Whisper AI:</strong>
+                                <span>Frame-accurate WebVTT vertical captions.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-mark">[✓]</span>
+                            <div>
+                                <strong>10x Hardware Acceleration:</strong>
+                                <span>GPU Probing (Apple VideoToolbox & NVIDIA NVENC).</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- Trust Guarantees List -->
+                    <div class="portal-trust-list">
+                        <div class="trust-check-item">
+                            <span class="check-mark">[✓]</span>
+                            <span>100% Free & Open Source</span>
+                        </div>
+                        <div class="trust-check-item">
+                            <span class="check-mark">[✓]</span>
+                            <span>Runs 100% Locally (Private)</span>
+                        </div>
+                        <div class="trust-check-item">
+                            <span class="check-mark">[✓]</span>
+                            <span>No Monthly Subscriptions</span>
+                        </div>
+                        <div class="trust-check-item">
+                            <span class="check-mark">[✓]</span>
+                            <span>Zero Video Watermarks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =========================================================================
+             3. Timeline Editor Screen - Split Workspace (Preview + Cuts Panel)
+             ========================================================================= -->
+        <main id="editorScreen" class="screen hidden main-workspace">
+            <!-- Left Workspace Panel: Live HTML5 Source Video Preview -->
+            <section class="video-section">
+                <div class="video-container tech-card-dark">
+                    <div class="panel-header-bar">
+                        <span class="status-dot green"></span>
+                        <span class="panel-title">16:9 SOURCE PREVIEW</span>
+                    </div>
+                    <!-- Video src set dynamically via JS after upload -->
+                    <video id="sourceVideo" controls></video>
+                </div>
+            </section>
+
+            <!-- Right Workspace Panel: Dual-Mode Reframing Panel (Full Video vs Multi-Cut Timeline) -->
+            <section class="cuts-section">
+                <div class="tech-card-dark timeline-panel">
+                    
+                    <!-- Reframing Mode Selector Tabs -->
+                    <div class="mode-tabs-container">
+                        <button class="mode-tab active" id="modeTabSingle" onclick="setReframingMode('single')">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                            <span>FULL VIDEO</span>
+                        </button>
+                        <button class="mode-tab" id="modeTabCuts" onclick="setReframingMode('cuts')">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="6" cy="6" r="3"></circle>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                                <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                                <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                            </svg>
+                            <span>TIMELINE CUTS</span>
+                        </button>
+                    </div>
+
+                    <!-- Panel 1: Full Video Reframing Mode (Single Video Output) -->
+                    <div id="singleModePanel" class="mode-panel active">
+                        <div class="timeline-header">
+                            <div class="header-title-group">
+                                <h2>FULL VIDEO REFRAMING</h2>
+                                <span class="project-tag-badge" id="activeProjectBadgeSingle">// PROJECT: verticalx-shorts</span>
+                            </div>
+                            <p class="subtitle">Convert the entire 16:9 widescreen video into a single 9:16 portrait video.</p>
+                        </div>
+
+                        <div class="single-mode-card">
+                            <div class="input-field">
+                                <label>Title</label>
+                                <input type="text" id="singleTitle" value="verticalx-shorts" placeholder="e.g. Project Title">
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="input-field">
+                                    <label>Start Timecode</label>
+                                    <input type="text" id="singleStartTime" value="00:00:00.000" placeholder="00:00:00">
+                                </div>
+                                <div class="input-field">
+                                    <label>End Timecode</label>
+                                    <input type="text" id="singleEndTime" value="00:00:00.000" placeholder="Auto-detected">
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="input-field">
+                                    <label>Layout Pattern</label>
+                                    <select id="singleLayout" onchange="toggleSingleLayoutFields()">
+                                        <option value="smart_focus" selected>Smart Focus (AI Tracker)</option>
+                                        <option value="split">Dual Stack (Split Screen)</option>
+                                        <option value="blur_frame">Blurred Background</option>
+                                        <option value="crop">Center Crop</option>
+                                        <option value="fit_zoom">Fit & Zoom</option>
+                                        <option value="fit">Fit Frame (Pillarbox)</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-field" id="singleFocusField">
+                                    <label>Focus Target</label>
+                                    <select id="singleFocus">
+                                        <option value="human" selected>Human (Faces/Body)</option>
+                                        <option value="animal">Animal (Pets/Wildlife)</option>
+                                        <option value="vehicle">Vehicle (Cars/Buses)</option>
+                                        <option value="action">Action (Fast Motion)</option>
+                                        <option value="saliency">Saliency (Static Detail)</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-field hidden" id="singleZoomField">
+                                    <label>Zoom Percentage</label>
+                                    <input type="number" id="singleZoom" value="20" min="10" max="100">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mode-footer-note">
+                            <p class="input-hint">💡 Need multiple short clips or AI camera cuts instead? <a href="#" onclick="setReframingMode('cuts'); return false;" class="accent-link">Switch to Timeline Cuts mode</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Multi-Cut Timeline Mode (Multiple Shorts Output) -->
+                    <div id="cutsModePanel" class="mode-panel hidden">
+                        <div class="timeline-header">
+                            <div class="header-title-group">
+                                <h2>TIMELINE CUTS</h2>
+                                <span class="project-tag-badge" id="activeProjectBadgeCuts">// PROJECT: verticalx-shorts</span>
+                            </div>
+                            <p class="subtitle">Configure individual 9:16 vertical clips and layout modes.</p>
+                        </div>
+
+                        <!-- Dynamic Container where Cut Card items are injected -->
+                        <div id="cuts-container">
+                            <!-- Cut Card items dynamically appended via script.js -->
+                        </div>
+
+                        <!-- Timeline Control Buttons -->
+                        <div class="timeline-controls">
+                            <button class="btn btn-outline" onclick="addCut()">+ ADD NEW CUT</button>
+                            <button class="btn btn-secondary" onclick="autoDetectScenes()">🎬 AUTO-DETECT SCENES</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- =========================================================================
+             4. Processing Loading Overlay (Modal Spinner & Status Updates)
+             ========================================================================= -->
+        <div id="processingOverlay" class="overlay hidden">
+            <div class="loader-card tech-card-dark">
+                <div class="spinner"></div>
+                <h3>Reframing Video Cuts...</h3>
+                <p id="statusText">Allocating threads and probing GPU acceleration</p>
+            </div>
+        </div>
+
+        <!-- =========================================================================
+             5. Completed Results Modal Gallery (Processed MP4 Vertical Cuts)
+             ========================================================================= -->
+        <div id="resultsModal" class="overlay hidden">
+            <div class="results-card tech-card-dark">
+                <button class="close-btn" onclick="closeResults()">×</button>
+                <h2>Reframing Complete!</h2>
+                <p class="subtitle" id="resultsProjectSubtitle">Your 9:16 vertical cuts have been processed locally.</p>
+                <div id="resultsGrid" class="results-grid">
+                    <!-- Rendered video elements injected dynamically upon job completion -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Frontend Script Controller -->
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

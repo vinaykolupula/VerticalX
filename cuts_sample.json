@@ -1,0 +1,37 @@
+{
+  "project_name": "verticalx-shorts",
+  "series_id": "verticalx-shorts",
+  "creator": "VerticalX Creator",
+  "creator_id": "creator-001",
+  "category": "General / Shorts",
+  "language": "en",
+  "release_date": "2026-01-01",
+  "tags": ["shorts", "verticalx", "reframe"],
+  "cuts": [
+    {
+      "cut_number": 1,
+      "title": "Highlight Clip 1",
+      "description": "AI Face-Tracked Smart Focus Vertical Cut",
+      "start_time": "00:00:00.000",
+      "end_time": "00:00:15.000",
+      "layout": "smart_focus",
+      "focus_category": "human"
+    },
+    {
+      "cut_number": 2,
+      "title": "Highlight Clip 2",
+      "description": "Full Widescreen Frame with Blurred Backdrop",
+      "start_time": "00:00:15.000",
+      "end_time": "00:00:30.000",
+      "layout": "blur_frame"
+    },
+    {
+      "cut_number": 3,
+      "title": "Highlight Clip 3",
+      "description": "Dual-Stack Split Screen Crop",
+      "start_time": "00:00:30.000",
+      "end_time": "00:00:45.000",
+      "layout": "split"
+    }
+  ]
+}

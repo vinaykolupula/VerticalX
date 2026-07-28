@@ -19,7 +19,7 @@
   <img src="assets/VERTICALX-panel.png" alt="VerticalX Studio Control Panel" />
 </p>
 
-# <a href="https://verticalx.vinaykolupula.workers.dev/" style="color: #e60026;"><font color="#e60026">VERTICALX</font></a>
+# <a href="https://verticalx.vinaykolupula.com/" style="color: #e60026;"><font color="#e60026">VERTICALX</font></a>
 
 <h2 align="center">
   Transform landscape widescreen (16:9) videos into viral, mobile-first vertical (9:16) shorts and full-length videos in seconds.
